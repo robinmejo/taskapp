@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/taskdb
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  #  security:
+  #    user:
+  #      name: user
+  #      password: "{noop}secret" # We can use this instead to avoid always using the generated password also
+  #      # 🔑 {noop} = “don’t encode, compare as-is”
+  #      # noop = No operation , means it's a plain text
+  #      # in springBoot we also use bcrypt format also
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+        exclude: "metrics"
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: My Spring Boot App
+    description: >
+      Backend service developed using Spring Boot to handle task
+      management operations, including creation, updating, deletion,
+      and retrieval of tasks. Designed RESTful APIs with proper request/response handling,
+      input validation, and layered architecture (Controller, Service, Repository) for maintainability.
+    version: 0.0.1
+author:
+  name:
+    "Robin Mejo AM"
